@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block content %}
+{% if choices|length > 1 %}<div class="switch">{% for item in choices %}<a class="btn {% if item != c %}quiet{% endif %}" href="/challenge/{{ item.pk }}/">{{ item.title }}</a>{% endfor %}</div>{% endif %}
+{% if c %}<div class="grid"><article>
+<div class="meta"><span>{{ c.category }}</span><span class="level">{{ c.difficulty }}</span><strong>{{ c.points }} pts</strong></div>
+<h2>{{ c.title }}</h2>
+<div class="sub"><svg><use href="#flag"/></svg>{{ solves }} solve{{ solves|pluralize }} <em>•</em> {% if p.solved %}Solved{% else %}{{ p.attempts }} attempt{{ p.attempts|pluralize }}{% endif %}</div>
+<hr>
+<h3>Mission brief</h3>{{ c.description|linebreaks }}
+<p>Flag format &nbsp;<code>CTF{...}</code></p>
+<a class="file" href="/download/{{ c.pk }}/"><svg><use href="#box"/></svg><div>{{ c.archive.name }}<label>ZIP archive · {{ c.archive.size|filesizeformat }}</label></div><svg><use href="#down"/></svg></a>
+</article><aside><article>
+<h3><svg><use href="#flag"/></svg>{% if p.solved %}Challenge solved{% else %}Submit flag{% endif %}</h3>
+{% for m in messages %}<p class="{{m.tags}}">{{m}}</p>{% endfor %}
+{% if p.solved %}<p>{{ p.score }} points earned · {{ p.attempts }} attempt{{ p.attempts|pluralize }}</p><a href="/scoreboard/">View scoreboard →</a>
+{% elif user.is_authenticated %}<form method="post">{% csrf_token %}<input aria-label="Flag" name="flag" required maxlength="200" placeholder="CTF{...}" autocomplete="off"><button>Submit flag · {{ pts }} pts</button></form>
+{% else %}<p>Log in to submit your flag and earn points on the scoreboard.</p><a class="btn" href="/login/?next={{ request.path }}">Log in to submit <span>→</span></a>{% endif %}
+</article>
+<article><h3><svg><use href="#bulb"/></svg>Hints <label>{{ p.opened }}/{{ hints|length }} used</label></h3>
+{% for cost,text in hints %}<div class="hint">{% if text %}<b>Hint {{ forloop.counter }}</b><p>{{ text }}</p>
+{% elif p.solved %}Hint {{ forloop.counter }} · unused
+{% elif not user.is_authenticated %}<a href="/login/?next={{ request.path }}">Hint {{ forloop.counter }}<span>−{{ cost }} pts &nbsp; ›</span></a>
+{% elif forloop.counter0 == p.opened %}<details><summary>Hint {{ forloop.counter }}<span>−{{ cost }} pts &nbsp; ›</span></summary><form method="post">{% csrf_token %}<button name="hint" value="{{ p.opened }}">Reveal for {{ cost }} points</button></form></details>
+{% else %}<div class="locked">Hint {{ forloop.counter }}<span>−{{ cost }} pts</span></div>{% endif %}</div>{% empty %}<p>No hints available.</p>{% endfor %}
+</article></aside></div>{% else %}<article>Add a challenge in Django admin to begin.</article>{% endif %}
+{% endblock %}

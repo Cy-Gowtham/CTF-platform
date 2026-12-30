@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<article>
+<h3><svg><use href="#cup"/></svg>Player rankings</h3>
+{% if players %}<table><tr><th>#</th><th>Player</th><th>Solves</th><th>Points</th></tr>
+{% for player in players %}<tr><td>{{ forloop.counter }}</td><td>{{ player.username }}</td><td>{{ player.wins }}</td><td>{{ player.score }}</td></tr>{% endfor %}</table>
+<p>Ties go to the player who reached the score first.</p>{% else %}<p>No solves yet. Complete a challenge to claim the first spot.</p><a href="/">Browse challenges →</a>{% endif %}</article>{% endblock %}

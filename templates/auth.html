@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<article class="auth"><h2>{% if signup %}Create account{% else %}Log in{% endif %}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>{% if signup %}Sign up{% else %}Log in{% endif %}</button></form>
+<p>{% if signup %}Already registered? <a href="/login/">Log in</a>{% else %}New to RiftCTF? <a href="/register/">Create account</a>{% endif %}</p></article>{% endblock %}

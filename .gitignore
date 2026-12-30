@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Sensitive information
+.local-key
+.env
+.env.*
+
+# Challenge answer
+arena/fixtures/starter.json
+
+# Editor configuration
+.vscode/
+
+# Logs
+*.log
